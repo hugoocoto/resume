@@ -49,10 +49,10 @@
     HackUDC 2026 winner.
   ],
   [
-    Estudiante de último curso de Ingeniería Informática en la USC, centrado en
-    compiladores, programación de sistemas y HPC. Investigo el redimensionamiento
-    en tiempo de ejecución de aplicaciones MPI maleables en mi TFG; autor de
-    herramientas y bibliotecas de código abierto en C y ganador de HackUDC 2026.
+    Estudiante de último curso de Ingeniería Informática (USC) centrado en
+    compiladores, programación de sistemas y HPC. En mi TFG investigo el
+    redimensionado dinámico de aplicaciones MPI maleables; autor de herramientas
+    y bibliotecas libres en C y ganador de HackUDC 2026.
   ],
 )
 
@@ -62,16 +62,17 @@
     graduation · EU citizen
   ],
   [
-    *Disponible* para prácticas desde junio de 2027 y para empleo a tiempo
-    completo tras graduarme · Ciudadano de la UE
+    *Disponible* para prácticas desde junio de 2027 y a tiempo completo tras
+    graduarme · Ciudadano de la UE
   ],
 )
 
 #if show-photo {
   grid(
-    columns: (1fr, 7fr),
-    gutter: 1.5em,
-    image("./image.png"),
+    columns: (auto, 1fr),
+    gutter: 1.2em,
+    // Sized to the 4-line summary so the photo doesn't make the header taller.
+    image("./image.png", height: 20mm),
     align(horizon)[#summary #linebreak() #availability],
   )
 } else {
@@ -114,11 +115,12 @@
 - #t(
     [Undergraduate thesis (TFG): extended a malleable-MPI library so runtime
       resize decisions are driven by user-defined, dynamically loaded plugins
-      (dlopen) instead of a fixed built-in policy.],
-    [Trabajo de Fin de Grado (TFG): amplié una biblioteca de MPI maleable para
-      que las decisiones de redimensionamiento en tiempo de ejecución las tomen
-      plugins definidos por el usuario y cargados dinámicamente (dlopen), en
-      lugar de una política fija integrada.],
+      (dlopen) instead of a fixed built-in policy; built the benchmarking
+      harness and instrumentation.],
+    [TFG: amplié una biblioteca de MPI maleable para que las decisiones de
+      redimensionado las tomen plugins de usuario cargados dinámicamente
+      (dlopen) en lugar de una política fija; construí el entorno de pruebas y
+      la instrumentación.],
   )
 - #t(
     [Wrote malpp, a flex/bison preprocessor that makes a loop malleable from a
@@ -127,17 +129,10 @@
       bucle a partir de un único comentario de anotación.],
   )
 - #t(
-    [Built the experimental harness and instrumentation to benchmark and compare
-      resize decision strategies.],
-    [Construí el entorno experimental y la instrumentación para medir y comparar
-      estrategias de decisión de redimensionamiento.],
-  )
-- #t(
     [Analyzing how hardware performance counters can improve the accuracy and
       context awareness of resize decisions.],
     [Analizo cómo los contadores hardware de rendimiento pueden mejorar la
-      precisión y la adaptación al contexto de las decisiones de
-      redimensionamiento.],
+      precisión y adaptación al contexto de estas decisiones.],
   )
 
 == #t("Projects", "Proyectos")
@@ -151,10 +146,10 @@
       parser, symbol table and types; emits textual LLVM IR compiled to native
       code with clang. Now designing luc2, an HPC-oriented successor written
       from scratch in C.],
-    [Compilador en C para un lenguaje de pipelines de estilo railway: lexer con
-      re2c, parser con lemon, tabla de símbolos y tipos; genera LLVM IR textual
-      que clang compila a código nativo. Ahora diseño luc2, su sucesor orientado
-      a HPC, escrito desde cero en C.],
+    [Compilador en C para un lenguaje de pipelines estilo railway: lexer re2c,
+      parser lemon, tabla de símbolos y tipos; genera LLVM IR textual que clang
+      compila a código nativo. Ahora diseño luc2, su sucesor para HPC, escrito
+      desde cero en C.],
   )
 
 #project(
@@ -164,9 +159,9 @@
 - #t(
     [Interpreter built with flex and bison: GNU readline REPL, variables, lists,
       type casts, and scripts, plus FFI to C shared libraries via libffi.],
-    [Intérprete construido con flex y bison: REPL con GNU readline, variables,
-      listas, conversiones de tipo y scripts, además de FFI a bibliotecas
-      compartidas de C mediante libffi.],
+    [Intérprete con flex y bison: REPL con GNU readline, variables, listas,
+      conversiones de tipo, scripts y FFI a bibliotecas compartidas de C con
+      libffi.],
   )
 
 #project(
@@ -177,9 +172,9 @@
     [TUI spreadsheet editor in C built with a custom ANSI/termios renderer,
       formula parser/evaluator, vim-style keybindings, mouse support, and Lua
       configuration with zero external UI dependencies.],
-    [Editor de hojas de cálculo TUI en C con renderizador ANSI/termios propio,
-      parser/evaluador de fórmulas, atajos de teclado al estilo vim, soporte de
-      ratón y configuración en Lua, sin dependencias externas de interfaz.],
+    [Hoja de cálculo TUI en C con renderizador ANSI/termios propio,
+      parser/evaluador de fórmulas, atajos estilo vim, ratón y configuración en
+      Lua, sin dependencias externas de interfaz.],
   )
 
 #project(
@@ -202,8 +197,8 @@
       keyboard and mouse via kernel uinput. Combined into a slide controller for
       up to 15 remotes.],
     [wiimote.h lee mandos de Wii por Bluetooth L2CAP (BlueZ); virt.h emula
-      teclado y ratón mediante uinput del kernel. Combinados en un controlador
-      de diapositivas para hasta 15 mandos.],
+      teclado y ratón con uinput del kernel. Juntos forman un controlador de
+      diapositivas para hasta 15 mandos.],
   )
 
 #project(
@@ -213,9 +208,9 @@
 - #t(
     [conf.h (Lua-to-C config parsing), flag.h (argparse-style CLI parser), bt.h
       (red-black tree) and timeslice.h (interval timing).],
-    [conf.h (lectura de configuración de Lua desde C), flag.h (parser de
-      argumentos de línea de comandos al estilo argparse), bt.h (árbol
-      rojo-negro) y timeslice.h (medición de intervalos).],
+    [conf.h (configuración Lua desde C), flag.h (argumentos de línea de comandos
+      estilo argparse), bt.h (árbol rojo-negro) y timeslice.h (medición de
+      intervalos).],
   )
 
 == Preprints
@@ -245,35 +240,28 @@
 )
 - #t(
     [Design rationale of conf.h, benchmarked against raw Lua C API code.],
-    [Justificación del diseño de conf.h, comparado en rendimiento con código que
-      usa directamente la API de C de Lua.],
+    [Justificación del diseño de conf.h, comparado con código que usa
+      directamente la API de C de Lua.],
   )
 
 == #t("Skills", "Habilidades")
 - #t(
-    [Languages (proficient): C, Python, Bash, Lua, Typst.],
-    [Lenguajes (dominio): C, Python, Bash, Lua, Typst.],
-  )
-- #t(
-    [Languages (familiar): Rust, Zig, C++, Java, Scheme.],
-    [Lenguajes (nivel básico): Rust, Zig, C++, Java, Scheme.],
+    [Languages: C, Python, Bash, Lua, Typst (proficient); Rust, Zig, C++, Java,
+      Scheme (familiar).],
+    [Lenguajes: C, Python, Bash, Lua, Typst (dominio); Rust, Zig, C++, Java,
+      Scheme (nivel básico).],
   )
 - #t(
     [Compilers: flex/bison, re2c/lemon, LLVM IR (hand-emitted textual IR),
       libffi.],
-    [Compiladores: flex/bison, re2c/lemon, LLVM IR (generado a mano en formato
-      textual), libffi.],
+    [Compiladores: flex/bison, re2c/lemon, LLVM IR (textual, generado a mano),
+      libffi.],
   )
 - #t(
-    [Systems & HPC: Linux, Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable.],
-    [Sistemas y HPC: Linux, API de Linux/POSIX, Wayland, MPI, OpenMP,
-      LibMalleable.],
-  )
-- #t(
-    [Tooling: Git, GitHub Actions CI/CD (automated builds, tests, releases, and
-      docs across 3+ projects), Make.],
-    [Herramientas: Git, CI/CD con GitHub Actions (compilación, tests,
-      publicaciones y documentación automatizados en más de 3 proyectos), Make.],
+    [Systems & HPC: Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable · Git,
+      GitHub Actions CI/CD (3+ projects), Make.],
+    [Sistemas y HPC: API Linux/POSIX, Wayland, MPI, OpenMP, LibMalleable · Git,
+      GitHub Actions CI/CD (3+ proyectos), Make.],
   )
 - #t(
     [Human Languages: Spanish (native), Galician (native), English
@@ -282,7 +270,7 @@
       FCE, B2).],
   )
 
-== #t("Honors & Activities", "Premios y actividades")
+== #t("Honors", "Premios")
 
 #work(
   title: t("1st Place", "1.er puesto"),
@@ -294,28 +282,6 @@
     [Awarded 1st place among 10 competing teams for a real-time observability
       solution with Grafana dashboards on public Camino de Santiago tourism
       data.],
-    [Primer puesto entre 10 equipos con una solución de observabilidad en tiempo
-      real con paneles de Grafana sobre datos públicos de turismo del Camino de
-      Santiago.],
-  )
-
-#work(
-  title: t("Participant", "Participante"),
-  company: t(
-    "Cátedra USC-Televés de Microelectrónica: Summer School",
-    "Cátedra USC-Televés de Microelectrónica: Escuela de Verano",
-  ),
-  dates: t("June 2026", "junio 2026"),
-)
-- #t(
-    [25-hour intensive course on microelectronics: device physics, RF
-      front-ends, and chip design workflows.],
-    [Curso intensivo de 25 horas sobre microelectrónica: física de dispositivos,
-      front-ends de RF y flujos de diseño de chips.],
-  )
-
-- #t(
-    [Mentored 5+ USC classmates in programming and technical coursework.],
-    [Mentoría a más de 5 compañeros de la USC en programación y asignaturas
-      técnicas.],
+    [Primer puesto entre 10 equipos: observabilidad en tiempo real con paneles
+      de Grafana sobre datos públicos de turismo del Camino de Santiago.],
   )

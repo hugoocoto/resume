@@ -29,6 +29,21 @@ jobs:
           typst c --input photo=false resume.typ resume-us.pdf
           typst c --input photo=true --input lang=es resume.typ resume-es.pdf
 
+      - name: Check every PDF fits on one page
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          status=0
+          for f in resume-eu.pdf resume-us.pdf resume-es.pdf; do
+            pages=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
+            echo "::notice title=$f::$pages page(s)"
+            if [ "$pages" -ne 1 ]; then
+              over=$(pdftotext -f 2 "$f" - | grep -c .)
+              echo "::error title=$f::$f has $pages pages (expected 1); $over text line(s) past page 1"
+              status=1
+            fi
+          done
+          exit $status
+
       - name: Upload PDFs as artifact
         uses: actions/upload-artifact@v7
         with:
