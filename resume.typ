@@ -69,9 +69,10 @@
 
 #if show-photo {
   grid(
-    columns: (1fr, 7fr),
-    gutter: 1.5em,
-    image("./image.png"),
+    columns: (auto, 1fr),
+    gutter: 1.2em,
+    // Sized to the 4-line summary so the photo doesn't make the header taller.
+    image("./image.png", height: 16mm),
     align(horizon)[#summary #linebreak() #availability],
   )
 } else {
