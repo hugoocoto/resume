@@ -72,7 +72,7 @@
     columns: (auto, 1fr),
     gutter: 1.2em,
     // Sized to the 4-line summary so the photo doesn't make the header taller.
-    image("./image.png", height: 16mm),
+    image("./image.png", height: 20mm),
     align(horizon)[#summary #linebreak() #availability],
   )
 } else {
@@ -260,8 +260,8 @@
 - #t(
     [Systems & HPC: Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable · Git,
       GitHub Actions CI/CD (3+ projects), Make.],
-    [Sistemas y HPC: API de Linux/POSIX, Wayland, MPI, OpenMP, LibMalleable ·
-      Git, CI/CD con GitHub Actions (3+ proyectos), Make.],
+    [Sistemas y HPC: API Linux/POSIX, Wayland, MPI, OpenMP, LibMalleable · Git,
+      GitHub Actions CI/CD (3+ proyectos), Make.],
   )
 - #t(
     [Human Languages: Spanish (native), Galician (native), English
