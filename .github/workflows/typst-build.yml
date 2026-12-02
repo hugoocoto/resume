@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -22,17 +23,21 @@ jobs:
         with:
           typst-version: latest
 
-      - name: Build PDF
-        run: typst c resume.typ
+      - name: Build PDFs (EU with photo, US without photo)
+        run: |
+          typst c --input photo=true resume.typ resume-eu.pdf
+          typst c --input photo=false resume.typ resume-us.pdf
 
       - name: Upload PDFs as artifact
         uses: actions/upload-artifact@v7
         with:
           name: typst-pdfs
-          path: "resume.pdf"
+          path: |
+            resume-eu.pdf
+            resume-us.pdf
 
       - name: Publish PDFs to release
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         continue-on-error: true
         uses: ncipollo/release-action@v1
         with:
@@ -41,4 +46,4 @@ jobs:
           allowUpdates: true
           removeArtifacts: true
           replacesArtifacts: true
-          artifacts: "resume.pdf"
+          artifacts: "resume-eu.pdf,resume-us.pdf"
