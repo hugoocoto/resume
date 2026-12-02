@@ -63,7 +63,7 @@
   ],
   [
     *Disponible* para prácticas desde junio de 2027 y a tiempo completo tras
-    graduarme · Ciudadano de la UE
+    graduarme
   ],
 )
 
