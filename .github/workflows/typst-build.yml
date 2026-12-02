@@ -37,7 +37,8 @@ jobs:
             pages=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
             echo "::notice title=$f::$pages page(s)"
             if [ "$pages" -ne 1 ]; then
-              echo "::error title=$f::$f has $pages pages (expected 1)"
+              over=$(pdftotext -f 2 "$f" - | grep -c .)
+              echo "::error title=$f::$f has $pages pages (expected 1); $over text line(s) past page 1"
               status=1
             fi
           done
