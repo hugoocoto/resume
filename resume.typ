@@ -51,8 +51,8 @@
   [
     Estudiante de último curso de Ingeniería Informática en la USC, centrado en
     compiladores, programación de sistemas y HPC. Investigo el redimensionamiento
-    en tiempo de ejecución de aplicaciones MPI maleables en mi TFG; he publicado
-    herramientas y bibliotecas de código abierto en C y gané HackUDC 2026.
+    en tiempo de ejecución de aplicaciones MPI maleables en mi TFG; autor de
+    herramientas y bibliotecas de código abierto en C y ganador de HackUDC 2026.
   ],
 )
 
@@ -62,8 +62,8 @@
     graduation · EU citizen
   ],
   [
-    *Disponibilidad* para prácticas desde junio de 2027 y para empleo a tiempo
-    completo tras la graduación · Ciudadanía de la UE
+    *Disponible* para prácticas desde junio de 2027 y para empleo a tiempo
+    completo tras graduarme · Ciudadano de la UE
   ],
 )
 
@@ -101,7 +101,7 @@
 == #t("Experience", "Experiencia")
 
 #work(
-  title: t("Academic Researcher", "Investigación académica"),
+  title: t("Academic Researcher", "Investigador académico"),
   company: t(
     "University of Santiago de Compostela (USC)",
     "Universidad de Santiago de Compostela (USC)",
