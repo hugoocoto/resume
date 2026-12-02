@@ -115,23 +115,19 @@
 - #t(
     [Undergraduate thesis (TFG): extended a malleable-MPI library so runtime
       resize decisions are driven by user-defined, dynamically loaded plugins
-      (dlopen) instead of a fixed built-in policy.],
+      (dlopen) instead of a fixed built-in policy; built the benchmarking
+      harness and instrumentation.],
     [Trabajo de Fin de Grado (TFG): amplié una biblioteca de MPI maleable para
       que las decisiones de redimensionamiento en tiempo de ejecución las tomen
       plugins definidos por el usuario y cargados dinámicamente (dlopen), en
-      lugar de una política fija integrada.],
+      lugar de una política fija integrada; construí el entorno de pruebas y
+      la instrumentación.],
   )
 - #t(
     [Wrote malpp, a flex/bison preprocessor that makes a loop malleable from a
       single annotation comment.],
     [Desarrollé malpp, un preprocesador con flex/bison que hace maleable un
       bucle a partir de un único comentario de anotación.],
-  )
-- #t(
-    [Built the experimental harness and instrumentation to benchmark and compare
-      resize decision strategies.],
-    [Construí el entorno experimental y la instrumentación para medir y comparar
-      estrategias de decisión de redimensionamiento.],
   )
 - #t(
     [Analyzing how hardware performance counters can improve the accuracy and
@@ -276,7 +272,7 @@
       FCE, B2).],
   )
 
-== #t("Honors & Activities", "Premios y actividades")
+== #t("Honors", "Premios")
 
 #work(
   title: t("1st Place", "1.er puesto"),
@@ -291,10 +287,4 @@
     [Primer puesto entre 10 equipos con una solución de observabilidad en tiempo
       real con paneles de Grafana sobre datos públicos de turismo del Camino de
       Santiago.],
-  )
-
-- #t(
-    [Mentored 5+ USC classmates in programming and technical coursework.],
-    [Mentoría a más de 5 compañeros de la USC en programación y asignaturas
-      técnicas.],
   )
