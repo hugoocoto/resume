@@ -251,12 +251,10 @@
 
 == #t("Skills", "Habilidades")
 - #t(
-    [Languages (proficient): C, Python, Bash, Lua, Typst.],
-    [Lenguajes (dominio): C, Python, Bash, Lua, Typst.],
-  )
-- #t(
-    [Languages (familiar): Rust, Zig, C++, Java, Scheme.],
-    [Lenguajes (nivel básico): Rust, Zig, C++, Java, Scheme.],
+    [Languages: C, Python, Bash, Lua, Typst (proficient); Rust, Zig, C++, Java,
+      Scheme (familiar).],
+    [Lenguajes: C, Python, Bash, Lua, Typst (dominio); Rust, Zig, C++, Java,
+      Scheme (nivel básico).],
   )
 - #t(
     [Compilers: flex/bison, re2c/lemon, LLVM IR (hand-emitted textual IR),
@@ -265,15 +263,10 @@
       textual), libffi.],
   )
 - #t(
-    [Systems & HPC: Linux, Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable.],
-    [Sistemas y HPC: Linux, API de Linux/POSIX, Wayland, MPI, OpenMP,
-      LibMalleable.],
-  )
-- #t(
-    [Tooling: Git, GitHub Actions CI/CD (automated builds, tests, releases, and
-      docs across 3+ projects), Make.],
-    [Herramientas: Git, CI/CD con GitHub Actions (compilación, tests,
-      publicaciones y documentación automatizados en más de 3 proyectos), Make.],
+    [Systems & HPC: Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable · Git,
+      GitHub Actions CI/CD (3+ projects), Make.],
+    [Sistemas y HPC: API de Linux/POSIX, Wayland, MPI, OpenMP, LibMalleable ·
+      Git, CI/CD con GitHub Actions (3+ proyectos), Make.],
   )
 - #t(
     [Human Languages: Spanish (native), Galician (native), English
@@ -297,21 +290,6 @@
     [Primer puesto entre 10 equipos con una solución de observabilidad en tiempo
       real con paneles de Grafana sobre datos públicos de turismo del Camino de
       Santiago.],
-  )
-
-#work(
-  title: t("Participant", "Participante"),
-  company: t(
-    "Cátedra USC-Televés de Microelectrónica: Summer School",
-    "Cátedra USC-Televés de Microelectrónica: Escuela de Verano",
-  ),
-  dates: t("June 2026", "junio 2026"),
-)
-- #t(
-    [25-hour intensive course on microelectronics: device physics, RF
-      front-ends, and chip design workflows.],
-    [Curso intensivo de 25 horas sobre microelectrónica: física de dispositivos,
-      front-ends de RF y flujos de diseño de chips.],
   )
 
 - #t(
