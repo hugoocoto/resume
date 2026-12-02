@@ -33,13 +33,11 @@
 
   image("./image.png"),
 
-  [
-    Computer Science Engineering student at the University of Santiago de Compostela
-    (USC). Focused on systems programming, compilers, operating
-    systems, and networks. Experienced in C, Linux, and open-source
-    development, building efficient, well-architected software in the Unix
-    philosophy. Reads widely for fun: The Linux Programming Interface, Operating
-    Systems: Three Easy Pieces, and Crafting Interpreters.
+  align(horizon)[
+    Final-year Computer Science Engineering student at USC focused on systems
+    programming, compilers, and HPC. Researching runtime resizing of malleable
+    MPI applications for my TFG; author of open-source C tools and libraries
+    and HackUDC 2026 winner.
   ],
 )
 
@@ -49,8 +47,8 @@
 
   #edu(
     institution: "University of Santiago de Compostela",
-    dates: dates-helper(start-date: "September 2023", end-date: "present"),
-    degree: "Computer Science (Engineering)",
+    dates: dates-helper(start-date: "2023", end-date: "2027 (Expected)"),
+    degree: "Computer Science Engineering",
   )
   - Core Coursework: Operating Systems, Compilers, Networks, Data Structures,
     Software Development, Mathematics.
@@ -58,12 +56,48 @@
   == Experience
 
   #work(
+    title: "Academic Researcher",
+    company: "University of Santiago de Compostela (USC)",
+    dates: dates-helper(start-date: "Sep 2026", end-date: "Present"),
+  )
+  - Undergraduate thesis (TFG): extended a malleable-MPI library so runtime
+    resize decisions are driven by user-defined, dynamically loaded plugins
+    (dlopen) instead of a fixed built-in policy.
+  - Built the experimental harness and instrumentation to benchmark and compare
+    resize decision strategies.
+  - Wrote malpp, a flex/bison preprocessor that makes a loop malleable from a
+    single annotation comment.
+  - Analyzing how hardware performance counters can improve the accuracy and
+    context awareness of resize decisions.
+
+  == Preprints
+
+  #work(
+    title: "Rolling Min Tree: Fixed-Size Heap Top-K Selection at Billion-Element Scale",
+    company: [H. Coto Flórez, D. Sanchez Miguez · #link("https://github.com/hugoocoto/RMinT/releases/tag/latest")[GitHub release]],
+    dates: "Nov 2026",
+  )
+  - $O(N log K)$ worst case, $O(N + K log K log(N slash K))$ average on random
+    input, $O(K)$ memory.
+  - Up to 259x faster than a full qsort at $10^9$ elements on FinisTerrae III
+    (CESGA).
+
+  #work(
+    title: "Conf.h: The JQuery of Lua",
+    company: [H. Coto · #link("https://github.com/hugoocoto/conf.h-paper/releases/tag/paper.pdf")[GitHub release]],
+    dates: "Jul 2026",
+  )
+  - Design rationale of conf.h, benchmarked against raw Lua C API code.
+
+  == Honors & Courses
+
+  #work(
     title: "Participant",
     company: "Cátedra USC-Televés de Microelectrónica: Summer School",
     dates: "June 2026",
   )
-  - 25-hour course on microelectronics: device physics, RF front-ends, and chip
-    design workflows.
+  - 25-hour intensive course on microelectronics: device physics, RF front-ends,
+    and chip design workflows.
 
   #work(
     title: "1st Place",
@@ -72,53 +106,14 @@
     dates: "March 2026",
   )
   - Awarded 1st place among 10 competing teams for a real-time observability
-    solution focused on public tourism data in Galicia (Camino de Santiago).
-  - Built dynamic Grafana dashboards to visualize regional pilgrim flows and
+    solution on public Camino de Santiago tourism data.
+  - Built dynamic Grafana dashboards visualizing regional pilgrim flows and
     infrastructure occupancy.
 
-  #work(
-    title: "Independent Researcher: conf.h",
-    company: "Paper about my library for parsing lua from C.",
-    dates: "July 2026",
-  )
-  - Analyzed alternatives, design rationale, and performance of conf.h against
-    hand-written Lua C API code.
-  - Paper available at: github.com/hugoocoto/conf.h-paper
-
-  #work(
-    title: "Independent Researcher: RMinT",
-    company: "Rolling Min Tree: top-K selection algorithm",
-    dates: "November 2026",
-  )
-  - Co-authored a paper on fixed-capacity min-heaps for top-K selection; derived
-    complexity bounds and benchmarked on FinisTerrae III (CESGA), achieving up to
-    259x lower runtime than sorting at one billion elements.
-
-  #work(
-    title: "Academic Researcher",
-    company: "University of Santiago de Compostela (USC)",
-    dates: "ongoing",
-  )
-  - Undergraduate thesis (TFG): generalizing an existing malleable-MPI library
-    (forked from Pablo Liste's TFM) so runtime resize decisions are driven by
-    user-defined, dynamically loaded decision plugins (dlopen) instead of a
-    fixed built-in policy.
-  - Built the experimental harness and instrumentation to compare decision
-    strategies.
-  - Analyzing how hardware counters can improve performance and context
-    awareness of resize decisions.
-
-  == Certificates
-
-  #certificates(
-    name: "Cambridge English: First (FCE)",
-    date: "Aug 2022",
-  )
-
   == Extracurriculars
-  - Gym, padel, former Galician-league basketball, speedcubing, former Lego
-    builder, casual chess and poker, and reading fiction and technical books.
   - Mentored 5+ USC classmates in programming and technical coursework.
+  - Gym, padel, former Galician-league basketball, speedcubing, former Lego
+    builder, and technical reading.
 
   #colbreak()
 
@@ -128,55 +123,54 @@
     name: "vicel: Visual Cell Editor",
     url: "github.com/hugoocoto/vicel",
   )
-  - TUI spreadsheet editor in C with formulas, vim-style keybindings, mouse
-    support and Lua configuration. 240+ commits; reference manual included.
+  - TUI spreadsheet editor in C built with a custom ANSI/termios renderer,
+    formula parser/evaluator, vim-style keybindings, mouse support, and Lua
+    configuration with zero external UI dependencies.
 
   #project(
     name: "pm: Package Manager",
     url: "github.com/hugoocoto/pm",
   )
-  - Package manager in C driven by a Lua config; downloads, builds and installs
+  - Package manager in C driven by a Lua config; downloads, builds, and installs
     packages in parallel with POSIX threads.
-  - Companion community registry (pm-user-repository) with CI-validated
-    contributions and hosted docs.
 
   #project(
     name: "yaci: Calculator Interpreter",
     url: "github.com/hugoocoto/yaci",
   )
   - Interpreter built with flex and bison: GNU readline REPL, variables, lists,
-    type casts and scripts, plus FFI to C shared libraries via libffi.
+    type casts, and scripts, plus FFI to C shared libraries via libffi.
 
   #project(
-    name: "conf.h and flag.h",
-    url: "github.com/hugoocoto/conf.h",
+    name: "Single-header C libraries",
+    url: "github.com/hugoocoto",
   )
-  - Single-header C libraries: conf.h reads Lua config files (public
-    domain/MIT, subject of my technical paper); flag.h is an argparse-style
-    argument parser (v1.3.0).
+  - conf.h (Lua-to-C config parsing), flag.h (argparse-style CLI parser), bt.h
+    (red-black tree) and timeslice.h (interval timing).
 
   #project(
-    name: "Kodi tools",
-    url: "github.com/hugoocoto/send2kodi",
+    name: "wiimote.h and virt.h",
+    url: "github.com/hugoocoto/wiimote.h",
   )
-  - For the Raspberry Pi running my TV: send2kodi (Python CLI), browser2kodi
-    (Firefox/Chrome extension), wl2kodi (low-latency hardware-encoded Wayland
-    screen mirroring).
+  - wiimote.h reads Wii Remotes over Bluetooth L2CAP (BlueZ); virt.h emulates a
+    keyboard and mouse via kernel uinput. Combined into a slide controller for
+    up to 15 remotes.
 
   #project(
-    name: "Typst templates",
-    url: "github.com/hugoocoto/wired-ieee",
+    name: "Lu: Compiled language",
+    url: "github.com/hugoocoto/luc2",
   )
-  - Published on Typst Universe: wired-ieee (IEEE-style papers) and
-    xemelgo-etse (unofficial clone of the USC ETSE TFG templates, 3 languages).
-
-  Maintained GitHub Actions CI/CD across 3+ projects, automating builds, tests,
-  releases, packages, and documentation.
+  - Early-stage compiler (lexer, parser, AST) for an HPC-focused language
+    exploring parallel-by-default semantics.
 
   == Skills
-  - Programming Languages: C, Python, Rust, Zig, Bash, Lua,
-    Java, C++, Typst, Scheme, data serialization languages.
-  - Technologies: Linux, Git, Neovim, Wayland, Makefile, flex/bison, re2c/lemon, Linux API, MPI, OpenMP, CUDA, LibMalleable, Grafana, Raylib.
-  - Human Languages: Spanish (native), English (professional, FCE certified),
-    Galician (native).
+  - Human Languages: Spanish (native), Galician (native), English (professional,
+    Cambridge FCE, B2).
+  - Languages (proficient): C, Python, Bash, Lua, Typst.
+  - Languages (familiar): Rust, Zig, C++, Java, Scheme.
+  - Systems & HPC: Linux, Linux/POSIX API, Wayland, MPI, OpenMP,
+    LibMalleable.
+  - Compilers & Tooling: Git, GitHub Actions CI/CD (automated builds, tests,
+    releases, and docs across 3+ projects), Makefile, flex/bison, re2c/lemon,
+    Neovim, Grafana, Raylib.
 ]
