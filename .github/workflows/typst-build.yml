@@ -23,10 +23,11 @@ jobs:
         with:
           typst-version: latest
 
-      - name: Build PDFs (EU with photo, US without photo)
+      - name: Build PDFs (EU with photo, US without photo, Spanish with photo)
         run: |
           typst c --input photo=true resume.typ resume-eu.pdf
           typst c --input photo=false resume.typ resume-us.pdf
+          typst c --input photo=true --input lang=es resume.typ resume-es.pdf
 
       - name: Upload PDFs as artifact
         uses: actions/upload-artifact@v7
@@ -35,6 +36,7 @@ jobs:
           path: |
             resume-eu.pdf
             resume-us.pdf
+            resume-es.pdf
 
       - name: Publish PDFs to release
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -46,4 +48,4 @@ jobs:
           allowUpdates: true
           removeArtifacts: true
           replacesArtifacts: true
-          artifacts: "resume-eu.pdf,resume-us.pdf"
+          artifacts: "resume-eu.pdf,resume-us.pdf,resume-es.pdf"
