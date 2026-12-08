@@ -216,7 +216,7 @@
 
 #work(
   title: "Conf.h: The JQuery of Lua",
-  company: [H. Coto · #t("Jul 2026", "jul. 2026") · #link("https://github.com/hugoocoto/conf.h-paper/releases/tag/paper.pdf")[#t("GitHub release", "publicación en GitHub")]],
+  company: [H. Coto Flórez · #t("Jul 2026", "jul. 2026") · #link("https://github.com/hugoocoto/conf.h-paper/releases/tag/paper.pdf")[#t("GitHub release", "publicación en GitHub")]],
 )
 - #t(
     [Design rationale of conf.h, benchmarked against raw Lua C API code.],
@@ -239,9 +239,9 @@
   )
 - #t(
     [Systems & HPC: Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable, Git,
-      GitHub Actions CI/CD, Make.],
+      GitHub Actions CI\/CD, Make.],
     [Sistemas y HPC: API Linux/POSIX, Wayland, MPI, OpenMP, LibMalleable, Git,
-      GitHub Actions CI/CD, Make.],
+      GitHub Actions CI\/CD, Make.],
   )
 - #t(
     [Human Languages: Spanish (native), Galician (native), English
