@@ -44,26 +44,27 @@
 #let summary = t(
   [
     Final-year Computer Science Engineering student at USC focused on compilers,
-    systems programming, and HPC. Researching runtime resizing of malleable MPI
-    applications for my TFG; author of open-source C tools and libraries and
+    systems programming, and HPC. Studying how hardware performance counters
+    can inform MPI resizing policies; author of open-source C tools and libraries, and
     HackUDC 2026 winner.
   ],
   [
     Estudiante de último curso de Ingeniería Informática (USC) centrado en
-    compiladores, programación de sistemas y HPC. En mi TFG investigo el
-    redimensionado dinámico de aplicaciones MPI maleables; autor de herramientas
+    compiladores, programación de sistemas y HPC. Investigo cómo usar contadores
+    de rendimiento hardware para guiar el redimensionado de aplicaciones MPI;
+    autor de herramientas
     y bibliotecas libres en C y ganador de HackUDC 2026.
   ],
 )
 
 #let availability = t(
   [
-    *Available* for internships from June 2027 and full-time roles after
-    graduation · EU citizen
+    *Available* for full-time roles from September 2027 (graduating July 2027)
+    · EU citizen
   ],
   [
-    *Disponible* para prácticas desde junio de 2027 y a tiempo completo tras
-    graduarme
+    *Disponible* para trabajar a tiempo completo desde septiembre de 2027
+    (graduación en julio de 2027)
   ],
 )
 
@@ -79,26 +80,6 @@
   [#summary #linebreak() #availability]
 }
 
-== #t("Education", "Formación")
-
-#edu(
-  institution: t(
-    "University of Santiago de Compostela",
-    "Universidad de Santiago de Compostela",
-  ),
-  dates: dates-helper(
-    start-date: "2023",
-    end-date: t("Jul 2027 (Expected)", "jul. 2027 (prevista)"),
-  ),
-  degree: t("Computer Science Engineering", "Grado en Ingeniería Informática"),
-)
-- #t(
-    [Core Coursework: Compilers, Operating Systems, Networks, Data Structures,
-      Software Development, Mathematics.],
-    [Asignaturas principales: Compiladores, Sistemas Operativos, Redes,
-      Estructuras de Datos, Desarrollo de Software, Matemáticas.],
-  )
-
 == #t("Experience", "Experiencia")
 
 #work(
@@ -113,14 +94,17 @@
   ),
 )
 - #t(
-    [Undergraduate thesis (TFG): extended a malleable-MPI library so runtime
-      resize decisions are driven by user-defined, dynamically loaded plugins
-      (dlopen) instead of a fixed built-in policy; built the benchmarking
-      harness and instrumentation.],
-    [TFG: amplié una biblioteca de MPI maleable para que las decisiones de
-      redimensionado las tomen plugins de usuario cargados dinámicamente
-      (dlopen) en lugar de una política fija; construí el entorno de pruebas y
-      la instrumentación.],
+    [Undergraduate thesis (TFG): investigating how hardware performance
+      counters can improve runtime resizing policies for malleable MPI
+      applications.],
+    [TFG: investigo cómo los contadores de rendimiento hardware pueden mejorar
+      las políticas de redimensionado en ejecución de aplicaciones MPI maleables.],
+  )
+- #t(
+    [Extended LibMalleable to load user-defined policies via dlopen and built
+      the benchmark harness and instrumentation to compare them.],
+    [Amplié LibMalleable para cargar políticas de usuario mediante dlopen y
+      desarrollé el entorno de pruebas y la instrumentación para compararlas.],
   )
 - #t(
     [Wrote malpp, a flex/bison preprocessor that makes a loop malleable from a
@@ -128,28 +112,38 @@
     [Desarrollé malpp, un preprocesador con flex/bison que hace maleable un
       bucle a partir de un único comentario de anotación.],
   )
+
+== #t("Education", "Formación")
+
+#edu(
+  institution: t(
+    "University of Santiago de Compostela",
+    "Universidad de Santiago de Compostela",
+  ),
+  dates: t("Sep 2023 – Jul 2027 (Expected)", "sept. 2023 – jul. 2027 (prevista)"),
+  degree: t("Computer Science Engineering", "Grado en Ingeniería Informática"),
+)
 - #t(
-    [Analyzing how hardware performance counters can improve the accuracy and
-      context awareness of resize decisions.],
-    [Analizo cómo los contadores hardware de rendimiento pueden mejorar la
-      precisión y adaptación al contexto de estas decisiones.],
+    [Core Coursework: Compilers, Operating Systems, Networks,
+      Data Structures and Algorithms, Parallel Systems.],
+    [Asignaturas principales: Compiladores, Sistemas Operativos, Redes,
+      Estructuras de Datos y Algoritmos, Sistemas Paralelos.],
   )
 
 == #t("Projects", "Proyectos")
 
 #project(
-  name: t("Lu: Compiled language (archived)", "Lu: lenguaje compilado (archivado)"),
+  name: t("Lu: Compiled Language", "Lu: lenguaje compilado"),
   url: "github.com/hugoocoto/lang",
 )
 - #t(
-    [Compiler in C for a railway-oriented pipeline language: re2c lexer, lemon
-      parser, symbol table and types; emits textual LLVM IR compiled to native
-      code with clang. Now designing luc2, an HPC-oriented successor written
-      from scratch in C.],
-    [Compilador en C para un lenguaje de pipelines estilo railway: lexer re2c,
-      parser lemon, tabla de símbolos y tipos; genera LLVM IR textual que clang
-      compila a código nativo. Ahora diseño luc2, su sucesor para HPC, escrito
-      desde cero en C.],
+    [Built a C compiler with a re2c lexer, Lemon parser, symbol table, and type
+      handling. It emits textual LLVM IR for native compilation with Clang
+      or JIT execution with lli.],
+    [Desarrollé un compilador en C con analizador léxico re2c, analizador
+      sintáctico Lemon, tabla de símbolos y gestión de tipos. Genera LLVM IR
+      textual para compilar a código nativo con Clang o ejecutar mediante JIT
+      con lli.],
   )
 
 #project(
@@ -169,12 +163,13 @@
   url: "github.com/hugoocoto/vicel",
 )
 - #t(
-    [TUI spreadsheet editor in C built with a custom ANSI/termios renderer,
-      formula parser/evaluator, vim-style keybindings, mouse support, and Lua
-      configuration with zero external UI dependencies.],
-    [Hoja de cálculo TUI en C con renderizador ANSI/termios propio,
-      parser/evaluador de fórmulas, atajos estilo vim, ratón y configuración en
-      Lua, sin dependencias externas de interfaz.],
+    [Built a terminal spreadsheet editor from scratch in C, with a custom
+      ANSI/termios renderer, formula parsing and evaluation, Vim-style
+      keybindings, and mouse support. Its sole dependency is glibc.],
+    [Desarrollé desde cero un editor de hojas de cálculo para terminal en C,
+      con renderizador ANSI/termios propio, análisis y evaluación de fórmulas,
+      atajos de teclado al estilo Vim y control con ratón. Su única dependencia
+      es glibc.],
   )
 
 #project(
@@ -186,19 +181,6 @@
       installs packages in parallel with POSIX threads.],
     [Gestor de paquetes en C configurado con Lua; descarga, compila e instala
       paquetes en paralelo con hilos POSIX.],
-  )
-
-#project(
-  name: t("wiimote.h and virt.h", "wiimote.h y virt.h"),
-  url: "github.com/hugoocoto/wiimote.h",
-)
-- #t(
-    [wiimote.h reads Wii Remotes over Bluetooth L2CAP (BlueZ); virt.h emulates a
-      keyboard and mouse via kernel uinput. Combined into a slide controller for
-      up to 15 remotes.],
-    [wiimote.h lee mandos de Wii por Bluetooth L2CAP (BlueZ); virt.h emula
-      teclado y ratón con uinput del kernel. Juntos forman un controlador de
-      diapositivas para hasta 15 mandos.],
   )
 
 #project(
@@ -217,26 +199,24 @@
 
 #work(
   title: "Rolling Min Tree: Fixed-Size Heap Top-K Selection at Billion-Element Scale",
-  company: [H. Coto Flórez, D. Sanchez Miguez · #link("https://github.com/hugoocoto/RMinT/releases/tag/latest")[#t("GitHub release", "publicación en GitHub")]],
-  dates: t("Nov 2026", "nov. 2026"),
+  company: [H. Coto Flórez, D. Sanchez Miguez · #t("Nov 2026", "nov. 2026") · #link("https://github.com/hugoocoto/RMinT/releases/tag/latest")[#t("GitHub release", "publicación en GitHub")]],
 )
-- #t(
-    [$O(N log K)$ worst case, $O(N + K log K log(N slash K))$ average on random
-      input, $O(K)$ memory.],
-    [$O(N log K)$ en el peor caso, $O(N + K log K log(N slash K))$ de media con
-      entrada aleatoria, memoria $O(K)$.],
-  )
 - #t(
     [Up to 259x faster than a full qsort at $10^9$ elements on FinisTerrae III
       (CESGA).],
     [Hasta 259 veces más rápido que un qsort completo con $10^9$ elementos en
       FinisTerrae III (CESGA).],
   )
+- #t(
+    [$O(N log K)$ worst case, $O(N + K log K log(N slash K))$ average on random
+      input, $O(K)$ memory.],
+    [$O(N log K)$ en el peor caso, $O(N + K log K log(N slash K))$ de media con
+      entrada aleatoria, memoria $O(K)$.],
+  )
 
 #work(
   title: "Conf.h: The JQuery of Lua",
-  company: [H. Coto · #link("https://github.com/hugoocoto/conf.h-paper/releases/tag/paper.pdf")[#t("GitHub release", "publicación en GitHub")]],
-  dates: t("Jul 2026", "jul. 2026"),
+  company: [H. Coto · #t("Jul 2026", "jul. 2026") · #link("https://github.com/hugoocoto/conf.h-paper/releases/tag/paper.pdf")[#t("GitHub release", "publicación en GitHub")]],
 )
 - #t(
     [Design rationale of conf.h, benchmarked against raw Lua C API code.],
@@ -246,28 +226,27 @@
 
 == #t("Skills", "Habilidades")
 - #t(
-    [Languages: C, Python, Bash, Lua, Typst (proficient); Rust, Zig, C++, Java,
-      Scheme (familiar).],
-    [Lenguajes: C, Python, Bash, Lua, Typst (dominio); Rust, Zig, C++, Java,
-      Scheme (nivel básico).],
+    [Programming Languages: C, Python, Bash, Lua, Typst (proficient);
+      C++, Rust, Zig, Java, Scheme (familiar).],
+    [Lenguajes de programación: C, Python, Bash, Lua, Typst (dominio);
+      C++, Rust, Zig, Java, Scheme (nivel básico).],
   )
 - #t(
     [Compilers: flex/bison, re2c/lemon, LLVM IR (hand-emitted textual IR),
-      libffi.],
+      QBE, libffi.],
     [Compiladores: flex/bison, re2c/lemon, LLVM IR (textual, generado a mano),
-      libffi.],
+      QBE, libffi.],
   )
 - #t(
-    [Systems & HPC: Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable · Git,
-      GitHub Actions CI/CD (3+ projects), Make.],
-    [Sistemas y HPC: API Linux/POSIX, Wayland, MPI, OpenMP, LibMalleable · Git,
-      GitHub Actions CI/CD (3+ proyectos), Make.],
+    [Systems & HPC: Linux/POSIX API, Wayland, MPI, OpenMP, LibMalleable, Git,
+      GitHub Actions CI/CD, Make.],
+    [Sistemas y HPC: API Linux/POSIX, Wayland, MPI, OpenMP, LibMalleable, Git,
+      GitHub Actions CI/CD, Make.],
   )
 - #t(
     [Human Languages: Spanish (native), Galician (native), English
-      (professional, Cambridge FCE, B2).],
-    [Idiomas: español (nativo), gallego (nativo), inglés (profesional, Cambridge
-      FCE, B2).],
+      (professional working proficiency).],
+    [Idiomas: español (nativo), gallego (nativo), inglés (competencia profesional).],
   )
 
 == #t("Honors", "Premios")
