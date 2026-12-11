@@ -1,11 +1,11 @@
 #import "@preview/basic-resume:0.2.9": *
 
 // Build options (all optional):
-//   --input photo=false  hide the photo (preferred for US applications)
-//   --input lang=es      Spanish version (default: en)
-// e.g. `typst c --input lang=es resume.typ resume-es.pdf`
-#let show-photo = sys.inputs.at("photo", default: "true") != "false"
-#let lang = sys.inputs.at("lang", default: "en")
+//   --input photo=true   show the photo (default: false)
+//   --input lang=en      English version (default: es)
+// e.g. `typst c --input lang=en resume.typ cv_hugo_coto_eu.pdf`
+#let show-photo = sys.inputs.at("photo", default: "false") == "true"
+#let lang = sys.inputs.at("lang", default: "es")
 #assert(lang in ("en", "es"), message: "lang must be 'en' or 'es'")
 
 // t(english, spanish): pick the text for the selected language.
@@ -59,12 +59,13 @@
 
 #let availability = t(
   [
-    *Available* for full-time roles from September 2027 (graduating July 2027)
-    · EU citizen
+    // *Available* for full-time roles from September 2027 (graduating July 2027)
+    // · EU citizen
+    Available for a 3–6 month internship starting February or June 2027.
   ],
   [
-    *Disponible* para trabajar a tiempo completo desde septiembre de 2027
-    (graduación en julio de 2027)
+    *Disponible* para prácticas curriculares: 225 h entre feb. y jun. 2027
+    (convenio ETSE–USC).
   ],
 )
 
@@ -73,8 +74,7 @@
     columns: (auto, 1fr),
     gutter: 1.2em,
     // Sized to the 4-line summary so the photo doesn't make the header taller.
-    image("./image.png", height: 20mm),
-    align(horizon)[#summary #linebreak() #availability],
+    image("./image.png", height: 20mm), align(horizon)[#summary #linebreak() #availability],
   )
 } else {
   [#summary #linebreak() #availability]
@@ -118,7 +118,7 @@
 #edu(
   institution: t(
     "University of Santiago de Compostela",
-    "Universidad de Santiago de Compostela",
+    "Universidad de Santiago de Compostela (ETSE)",
   ),
   dates: t("Sep 2023 – Jul 2027 (Expected)", "sept. 2023 – jul. 2027 (prevista)"),
   degree: t("Computer Science Engineering", "Grado en Ingeniería Informática"),

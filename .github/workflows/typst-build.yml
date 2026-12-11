@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '*.typ'
+      - 'image.*'
+      - '.github/workflows/typst-build.yml'
   pull_request:
   workflow_dispatch:
 
@@ -23,17 +27,17 @@ jobs:
         with:
           typst-version: latest
 
-      - name: Build PDFs (EU with photo, US without photo, Spanish with photo)
+      - name: Build PDFs (EU, US, Spanish — no photo)
         run: |
-          typst c --input photo=true resume.typ resume-eu.pdf
-          typst c --input photo=false resume.typ resume-us.pdf
-          typst c --input photo=true --input lang=es resume.typ resume-es.pdf
+          typst c --input photo=false --input lang=en resume.typ cv_hugo_coto_eu.pdf
+          typst c --input photo=false --input lang=en resume.typ cv_hugo_coto_us.pdf
+          typst c --input photo=false --input lang=es resume.typ cv_hugo_coto_es.pdf
 
       - name: Check every PDF fits on one page
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
           status=0
-          for f in resume-eu.pdf resume-us.pdf resume-es.pdf; do
+          for f in cv_hugo_coto_eu.pdf cv_hugo_coto_us.pdf cv_hugo_coto_es.pdf; do
             pages=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
             echo "::notice title=$f::$pages page(s)"
             if [ "$pages" -ne 1 ]; then
@@ -49,18 +53,17 @@ jobs:
         with:
           name: typst-pdfs
           path: |
-            resume-eu.pdf
-            resume-us.pdf
-            resume-es.pdf
+            cv_hugo_coto_eu.pdf
+            cv_hugo_coto_us.pdf
+            cv_hugo_coto_es.pdf
 
       - name: Publish PDFs to release
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         continue-on-error: true
-        uses: ncipollo/release-action@v1
-        with:
-          tag: latest-pdfs
-          name: latest-pdfs
-          allowUpdates: true
-          removeArtifacts: true
-          replacesArtifacts: true
-          artifacts: "resume-eu.pdf,resume-us.pdf,resume-es.pdf"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest-pdfs --cleanup-tag --yes || true
+          gh release create latest-pdfs \
+            cv_hugo_coto_eu.pdf cv_hugo_coto_us.pdf cv_hugo_coto_es.pdf \
+            --title "latest-pdfs" --notes "" --target "$GITHUB_SHA" --latest
